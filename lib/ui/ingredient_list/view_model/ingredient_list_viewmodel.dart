@@ -35,7 +35,7 @@ class IngredientListViewModel extends ChangeNotifier {
         _ingredients = result.value;
         _updatedIngredientSubscription ??= _ingredientRepository.updateIngredientStream.stream
             .listen(_handleUpdatedIngredientStream);
-        notifyListeners();
+        setFilteredIngredients('');
         return Result.ok(null);
       case Error<List<Ingredient>>():
         return Result.error(result.error);
@@ -46,7 +46,7 @@ class IngredientListViewModel extends ChangeNotifier {
     int index = _ingredients.indexWhere((ingredient_) => ingredient_.id == ingredient.id);
     if (index > -1) {
       _ingredients[index] = ingredient;
-      notifyListeners();
+      setFilteredIngredients('');
     }
   }
 

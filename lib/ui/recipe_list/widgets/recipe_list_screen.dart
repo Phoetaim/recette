@@ -53,7 +53,7 @@ class _RecipeListScreenState extends State<RecipeListScreen> {
       appBar: AppBar(
         leading: TextButton(
           onPressed: () {
-            context.pushNamed(Routes.recipePlanning);
+            context.pushNamed(Routes.recipeList);
           },
           child: Icon(Icons.home),
         ),

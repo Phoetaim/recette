@@ -24,6 +24,8 @@ class RecipeListViewModel extends ChangeNotifier {
   final RecipeRepository _recipeRepository;
   final ImportExportUseCase _importExportUseCase;
   late List<RawRecipe> _recipes;
+  late List<RawRecipe> _filteredRecipes;
+  String _currentFilter = '';
   late ImportData _importData;
 
   StreamSubscription? _subscription;
@@ -31,7 +33,7 @@ class RecipeListViewModel extends ChangeNotifier {
   ValueNotifier<bool> isSelecting = ValueNotifier(false);
   Set<int> selectedRecipes = {};
 
-  List<RawRecipe> get recipes => _recipes;
+  List<RawRecipe> get recipes => _filteredRecipes;
   List<RawRecipe> get recipesToImport => _importData.rawRecipes;
   late final Command0 loadRecipes;
   late final Command1<void, int> deleteRecipe;
@@ -49,9 +51,10 @@ class RecipeListViewModel extends ChangeNotifier {
     }
     _subscription ??= _recipeRepository.updatedRecipeList.stream.listen((recipe) {
       _updateCachedRecipeList(recipe);
-      notifyListeners();
+      setFilteredRecipes(_currentFilter);
     });
-    notifyListeners();
+    setFilteredRecipes(_currentFilter);
+
     return Result.ok(null);
   }
 
@@ -84,8 +87,22 @@ class RecipeListViewModel extends ChangeNotifier {
     }
   }
 
+  void setFilteredRecipes(String filter) {
+    _currentFilter = filter;
+    if (filter.isEmpty) {
+      _filteredRecipes = _recipes;
+    } else {
+      _filteredRecipes = _recipes
+          .where((ingredient) => ingredient.name.toLowerCase().contains(filter.toLowerCase()))
+          .toList();
+    }
+    _filteredRecipes.sort(compareRecipeName);
+    notifyListeners();
+  }
+
   Future<Result<void>> _importRecipes(Set<int> recipeIds) async {
     await _importExportUseCase.importRecipes(_importData, recipeIds);
+    setFilteredRecipes(_currentFilter);
     return Result.ok(null);
   }
 

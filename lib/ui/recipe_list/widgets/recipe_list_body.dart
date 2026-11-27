@@ -13,18 +13,63 @@ class RecipeListBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView.builder(
-      padding: .only(bottom: 70),
-      scrollDirection: .vertical,
-      itemCount: viewModel.recipes.length,
-      itemBuilder: (BuildContext context, int index) {
-        return Column(
-          children: [
-            RecipeFullCard(viewModel: viewModel, rawRecipe: viewModel.getRecipeByIndex(index)),
-            Divider(),
-          ],
-        );
-      },
+    return Column(
+      children: [
+        RecipeSearch(viewModel: viewModel),
+        SizedBox(height: 10),
+        Expanded(
+          child: ListView.builder(
+            padding: .only(bottom: 70),
+            scrollDirection: .vertical,
+            itemCount: viewModel.recipes.length,
+            itemBuilder: (BuildContext context, int index) {
+              return Column(
+                children: [
+                  RecipeFullCard(viewModel: viewModel, rawRecipe: viewModel.getRecipeByIndex(index)),
+                  Divider(),
+                ],
+              );
+            },
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class RecipeSearch extends StatefulWidget {
+  const RecipeSearch({super.key, required this.viewModel});
+
+  final RecipeListViewModel viewModel;
+
+  @override
+  State<RecipeSearch> createState() => _RecipeSearchState();
+}
+
+class _RecipeSearchState extends State<RecipeSearch> {
+  SearchController controller = SearchController();
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: SearchBar(
+        controller: controller,
+        leading: Icon(Icons.search),
+        trailing: [
+          if(controller.text.isNotEmpty)
+            IconButton(
+            onPressed: () {
+              controller.text = '';
+              widget.viewModel.setFilteredRecipes(controller.text);
+            },
+            icon: Icon(Icons.clear),
+          ),
+        ],
+        hintText: 'Salade de pates, Burgers,...',
+        padding: const WidgetStatePropertyAll<EdgeInsets>(EdgeInsets.symmetric(horizontal: 16.0)),
+        onChanged: (_) => widget.viewModel.setFilteredRecipes(controller.text),
+      ),
     );
   }
 }

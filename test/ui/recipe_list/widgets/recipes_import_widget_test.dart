@@ -34,7 +34,7 @@ void main() {
     when(() => mockRecipeRepository.updatedRecipeList).thenReturn(updatedRecipeListController);
     // Comportement par défaut : liste vide. Les tests qui ont besoin d'un contenu
     // spécifique redéfinissent ce stub.
-    when(() => mockRecipeRepository.getRecipeList()).thenAnswer((_) async => const Result.ok(<RawRecipe>[]));
+    when(() => mockRecipeRepository.getRecipeList()).thenAnswer((_) async => Result.ok(<RawRecipe>[]));
   });
 
   tearDown(() async {
@@ -180,7 +180,7 @@ void main() {
     testWidgets('tapping it clears the selection when everything is selected', (tester) async {
       when(
         () => mockRecipeRepository.getRecipeList(),
-      ).thenAnswer((_) async => const Result.ok([RawRecipe(id: 1, name: 'Soupe'), RawRecipe(id: 2, name: 'Salade')]));
+      ).thenAnswer((_) async => Result.ok([RawRecipe(id: 1, name: 'Soupe'), RawRecipe(id: 2, name: 'Salade')]));
       final viewModel = await createViewModelWithRecipesToImport([
         const RawRecipe(id: 1, name: 'Soupe'),
         const RawRecipe(id: 2, name: 'Salade'),
@@ -197,7 +197,7 @@ void main() {
     testWidgets('tapping it selects everything when nothing is selected', (tester) async {
       when(
         () => mockRecipeRepository.getRecipeList(),
-      ).thenAnswer((_) async => const Result.ok([RawRecipe(id: 1, name: 'Soupe'), RawRecipe(id: 2, name: 'Salade')]));
+      ).thenAnswer((_) async => Result.ok([RawRecipe(id: 1, name: 'Soupe'), RawRecipe(id: 2, name: 'Salade')]));
       final viewModel = await createViewModelWithRecipesToImport([
         const RawRecipe(id: 1, name: 'Soupe'),
         const RawRecipe(id: 2, name: 'Salade'),

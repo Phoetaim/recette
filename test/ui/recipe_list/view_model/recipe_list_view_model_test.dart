@@ -243,7 +243,7 @@ void main() {
 
     test('returns an error if loading import data fails', () async {
       when(
-        () => mockImportExportUseCase.loadImportData(),
+            () => mockImportExportUseCase.loadImportData(),
       ).thenAnswer((_) async => Result.error(ImportExportError('boom')));
 
       final viewModel = createViewModel();
@@ -268,6 +268,154 @@ void main() {
       await viewModel.importRecipes.execute({1});
 
       verify(() => mockImportExportUseCase.importRecipes(importData, {1})).called(1);
+    });
+  });
+
+  group('Filtered recipes', () {
+    List<RawRecipe> unsortedRecipes() => [
+      const RawRecipe(id: 1, name: 'Tarte'),
+      const RawRecipe(id: 2, name: 'Burger'),
+      const RawRecipe(id: 3, name: 'Salade'),
+    ];
+
+    List<String> names(RecipeListViewModel viewModel) => viewModel.recipes.map((recipe) => recipe.name).toList();
+
+    group('at load', () {
+      test('Recipes are sorted by name once loaded', () async {
+        when(() => mockRepository.getRecipeList()).thenAnswer((_) async => Result.ok(unsortedRecipes()));
+
+        final viewModel = createViewModel();
+        await flushMicrotasks();
+
+        expect(names(viewModel), ['Burger', 'Salade', 'Tarte']);
+      });
+
+      test('setFilteredRecipes keeps only matching recipes, ignoring case', () async {
+        when(() => mockRepository.getRecipeList()).thenAnswer((_) async => Result.ok(unsortedRecipes()));
+
+        final viewModel = createViewModel();
+        await flushMicrotasks();
+
+        viewModel.setFilteredRecipes('SAL');
+
+        expect(names(viewModel), ['Salade']);
+      });
+
+      test('Empty filter restores the full sorted list', () async {
+        when(() => mockRepository.getRecipeList()).thenAnswer((_) async => Result.ok(unsortedRecipes()));
+
+        final viewModel = createViewModel();
+        await flushMicrotasks();
+
+        viewModel.setFilteredRecipes('sal');
+        viewModel.setFilteredRecipes('');
+
+        expect(names(viewModel), ['Burger', 'Salade', 'Tarte']);
+      });
+
+      test('Filter without match gives an empty list', () async {
+        when(() => mockRepository.getRecipeList()).thenAnswer((_) async => Result.ok(unsortedRecipes()));
+
+        final viewModel = createViewModel();
+        await flushMicrotasks();
+
+        viewModel.setFilteredRecipes('xyz');
+
+        expect(viewModel.recipes, isEmpty);
+      });
+    });
+
+    group('when adding a recipe', () {
+      test('New recipe is inserted at its sorted position without filter', () async {
+        when(() => mockRepository.getRecipeList()).thenAnswer((_) async => Result.ok(unsortedRecipes()));
+
+        final viewModel = createViewModel();
+        await flushMicrotasks();
+
+        updatedRecipeListController.add(const RawRecipe(id: 4, name: 'Pizza'));
+        await flushMicrotasks();
+
+        expect(names(viewModel), ['Burger', 'Pizza', 'Salade', 'Tarte']);
+      });
+
+      test('New recipe matching the active filter is displayed', () async {
+        when(() => mockRepository.getRecipeList()).thenAnswer((_) async => Result.ok(unsortedRecipes()));
+
+        final viewModel = createViewModel();
+        await flushMicrotasks();
+        viewModel.setFilteredRecipes('sal');
+
+        updatedRecipeListController.add(const RawRecipe(id: 4, name: 'Salade de pates'));
+        await flushMicrotasks();
+
+        expect(names(viewModel), ['Salade', 'Salade de pates']);
+      });
+
+      test('New recipe not matching the active filter is hidden', () async {
+        when(() => mockRepository.getRecipeList()).thenAnswer((_) async => Result.ok(unsortedRecipes()));
+
+        final viewModel = createViewModel();
+        await flushMicrotasks();
+        viewModel.setFilteredRecipes('sal');
+
+        updatedRecipeListController.add(const RawRecipe(id: 4, name: 'Pizza'));
+        await flushMicrotasks();
+
+        expect(names(viewModel), ['Salade']);
+      });
+
+      test('Updated recipe that no longer matches the active filter disappears', () async {
+        when(() => mockRepository.getRecipeList()).thenAnswer((_) async => Result.ok(unsortedRecipes()));
+
+        final viewModel = createViewModel();
+        await flushMicrotasks();
+        viewModel.setFilteredRecipes('sal');
+
+        updatedRecipeListController.add(const RawRecipe(id: 3, name: 'Gratin'));
+        await flushMicrotasks();
+
+        expect(viewModel.recipes, isEmpty);
+      });
+    });
+
+    group('when importing recipes', () {
+      const importedRecipe = RawRecipe(id: 4, name: 'Pizza');
+      const importData = ImportData(version: 0, rawRecipes: [importedRecipe]);
+
+      setUp(() {
+        when(() => mockImportExportUseCase.loadImportData()).thenAnswer((_) async => const Result.ok(importData));
+        // Le vrai use case passe par le repository, qui émet les recettes
+        // importées sur le stream : on simule ce comportement ici.
+        when(() => mockImportExportUseCase.importRecipes(importData, {4})).thenAnswer((_) async {
+          updatedRecipeListController.add(importedRecipe);
+          await flushMicrotasks();
+        });
+      });
+
+      test('Imported recipe is displayed at its sorted position', () async {
+        when(() => mockRepository.getRecipeList()).thenAnswer((_) async => Result.ok(unsortedRecipes()));
+
+        final viewModel = createViewModel();
+        await flushMicrotasks();
+
+        await viewModel.getRawRecipesFromImport.execute();
+        await viewModel.importRecipes.execute({4});
+
+        expect(names(viewModel), ['Burger', 'Pizza', 'Salade', 'Tarte']);
+      });
+
+      test('Imported recipe is hidden if does not match filter', () async {
+        when(() => mockRepository.getRecipeList()).thenAnswer((_) async => Result.ok(unsortedRecipes()));
+
+        final viewModel = createViewModel();
+        await flushMicrotasks();
+        viewModel.setFilteredRecipes('sal');
+
+        await viewModel.getRawRecipesFromImport.execute();
+        await viewModel.importRecipes.execute({4});
+
+        expect(names(viewModel), ['Salade']);
+      });
     });
   });
 }

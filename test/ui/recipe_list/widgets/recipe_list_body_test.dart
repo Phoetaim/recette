@@ -33,7 +33,7 @@ void main() {
     // spécifique redéfinissent ce stub.
     when(
           () => mockRecipeRepository.getRecipeList(),
-    ).thenAnswer((_) async => const Result.ok(<RawRecipe>[]));
+    ).thenAnswer((_) async => Result.ok(<RawRecipe>[]));
   });
 
   tearDown(() async {
@@ -80,7 +80,7 @@ void main() {
 
   testWidgets('renders one RecipeCard per recipe from the viewModel', (tester) async {
     when(() => mockRecipeRepository.getRecipeList()).thenAnswer(
-          (_) async => const Result.ok([
+          (_) async => Result.ok([
         RawRecipe(id: 1, name: 'Soupe'),
         RawRecipe(id: 2, name: 'Salade'),
       ]),
@@ -110,7 +110,7 @@ void main() {
       ) async {
     when(
           () => mockRecipeRepository.getRecipeList(),
-    ).thenAnswer((_) async => const Result.ok([RawRecipe(id: 42, name: 'Soupe')]));
+    ).thenAnswer((_) async => Result.ok([RawRecipe(id: 42, name: 'Soupe')]));
 
     final viewModel = createViewModel();
 
@@ -126,7 +126,7 @@ void main() {
   testWidgets('long-pressing a recipe enters selection mode and selects it', (tester) async {
     when(
           () => mockRecipeRepository.getRecipeList(),
-    ).thenAnswer((_) async => const Result.ok([RawRecipe(id: 42, name: 'Soupe')]));
+    ).thenAnswer((_) async => Result.ok([RawRecipe(id: 42, name: 'Soupe')]));
 
     final viewModel = createViewModel();
 
@@ -146,7 +146,7 @@ void main() {
   testWidgets('tapping the checkbox in selection mode toggles the selection', (tester) async {
     when(
           () => mockRecipeRepository.getRecipeList(),
-    ).thenAnswer((_) async => const Result.ok([RawRecipe(id: 42, name: 'Soupe')]));
+    ).thenAnswer((_) async => Result.ok([RawRecipe(id: 42, name: 'Soupe')]));
 
     final viewModel = createViewModel();
     viewModel.enterSelection(42);
@@ -192,7 +192,7 @@ void main() {
   testWidgets('keeps the recipe displayed if deletion fails', (tester) async {
     when(
           () => mockRecipeRepository.getRecipeList(),
-    ).thenAnswer((_) async => const Result.ok([RawRecipe(id: 42, name: 'Soupe')]));
+    ).thenAnswer((_) async => Result.ok([RawRecipe(id: 42, name: 'Soupe')]));
     when(
           () => mockRecipeRepository.deleteRecipe(42),
     ).thenAnswer((_) async => Result.error(RecipeRepositoryError('db error')));

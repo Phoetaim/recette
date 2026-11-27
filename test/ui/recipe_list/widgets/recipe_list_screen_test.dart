@@ -34,7 +34,7 @@ void main() {
     updatedRecipeListController = StreamController<RawRecipe>.broadcast();
 
     when(() => mockRecipeRepository.updatedRecipeList).thenReturn(updatedRecipeListController);
-    when(() => mockRecipeRepository.getRecipeList()).thenAnswer((_) async => const Result.ok(<RawRecipe>[]));
+    when(() => mockRecipeRepository.getRecipeList()).thenAnswer((_) async => Result.ok(<RawRecipe>[]));
   });
 
   tearDown(() async {
@@ -51,26 +51,17 @@ void main() {
   /// /recipes (recipePlanning) -> recipeList -> recipeDetail/:recipeId
   Widget buildTestApp(RecipeListViewModel viewModel) {
     final router = GoRouter(
-      initialLocation: '${Routes.recipePlanning}/${Routes.recipeList}',
+      initialLocation: Routes.recipeList,
       routes: [
         GoRoute(
-          name: Routes.recipePlanning,
-          path: Routes.recipePlanning, // '/recipes'
-          builder: (context, state) => const Placeholder(),
+          name: Routes.recipeList,
+          path: Routes.recipeList, // '/recipes'
+          builder: (context, state) => RecipeListScreen(viewModel: viewModel),
           routes: [
             GoRoute(
-              name: Routes.recipeList,
-              path: Routes.recipeList, // 'recipeList'
-              builder: (context, state) => RecipeListScreen(viewModel: viewModel),
-              routes: [
-                GoRoute(
-                  name: Routes.recipeDetail,
-                  path: '${Routes.recipeDetail}/:recipeId', // 'recipeDetail/:recipeId'
-                  builder: (context, state) {
-                    return Scaffold(body: Text('detail-${state.pathParameters['recipeId']}'));
-                  },
-                ),
-              ],
+              name: Routes.recipeDetail,
+              path: '${Routes.recipeDetail}/:recipeId', // 'recipeDetail/:recipeId'
+              builder: (context, state) => Scaffold(body: Text('detail-${state.pathParameters['recipeId']}')),
             ),
           ],
         ),
@@ -90,7 +81,7 @@ void main() {
 
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
 
-      completer.complete(const Result.ok(<RawRecipe>[]));
+      completer.complete(Result.ok(<RawRecipe>[]));
       await tester.pumpAndSettle();
 
       expect(find.byType(CircularProgressIndicator), findsNothing);
@@ -103,7 +94,7 @@ void main() {
         if (callCount == 1) {
           return Result.error(RecipeRepositoryError('boom'));
         }
-        return const Result.ok([RawRecipe(id: 1, name: 'Soupe')]);
+        return Result.ok([RawRecipe(id: 1, name: 'Soupe')]);
       });
 
       final viewModel = createViewModel();
@@ -137,7 +128,7 @@ void main() {
     testWidgets('shows the selection FAB with an export button once something is selected', (tester) async {
       when(
         () => mockRecipeRepository.getRecipeList(),
-      ).thenAnswer((_) async => const Result.ok([RawRecipe(id: 42, name: 'Soupe')]));
+      ).thenAnswer((_) async => Result.ok([RawRecipe(id: 42, name: 'Soupe')]));
 
       final viewModel = createViewModel();
 
@@ -167,7 +158,7 @@ void main() {
     testWidgets('"Sélectionne tout" selects every loaded recipe', (tester) async {
       when(
         () => mockRecipeRepository.getRecipeList(),
-      ).thenAnswer((_) async => const Result.ok([RawRecipe(id: 1, name: 'Soupe'), RawRecipe(id: 2, name: 'Salade')]));
+      ).thenAnswer((_) async => Result.ok([RawRecipe(id: 1, name: 'Soupe'), RawRecipe(id: 2, name: 'Salade')]));
 
       final viewModel = createViewModel();
 
@@ -186,7 +177,7 @@ void main() {
     testWidgets('the clear FAB quits selection mode', (tester) async {
       when(
         () => mockRecipeRepository.getRecipeList(),
-      ).thenAnswer((_) async => const Result.ok([RawRecipe(id: 42, name: 'Soupe')]));
+      ).thenAnswer((_) async => Result.ok([RawRecipe(id: 42, name: 'Soupe')]));
 
       final viewModel = createViewModel();
 
@@ -226,7 +217,7 @@ void main() {
     testWidgets('shows an error snackbar when deletion fails', (tester) async {
       when(
         () => mockRecipeRepository.getRecipeList(),
-      ).thenAnswer((_) async => const Result.ok([RawRecipe(id: 42, name: 'Soupe')]));
+      ).thenAnswer((_) async => Result.ok([RawRecipe(id: 42, name: 'Soupe')]));
       when(
         () => mockRecipeRepository.deleteRecipe(42),
       ).thenAnswer((_) async => Result.error(RecipeRepositoryError('boom')));

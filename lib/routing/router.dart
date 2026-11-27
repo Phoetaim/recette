@@ -19,10 +19,9 @@ GoRouter router() => GoRouter(
   initialLocation: Routes.shoppingList,
   routes: <RouteBase>[
     StatefulShellRoute.indexedStack(
-      builder:
-          (BuildContext context, GoRouterState state, StatefulNavigationShell navigationShell) {
-            return ScaffoldBottomNavigationBar(navigationShell: navigationShell);
-          },
+      builder: (BuildContext context, GoRouterState state, StatefulNavigationShell navigationShell) {
+        return ScaffoldBottomNavigationBar(navigationShell: navigationShell);
+      },
       branches: <StatefulShellBranch>[
         StatefulShellBranch(
           routes: <RouteBase>[
@@ -67,19 +66,20 @@ GoRouter router() => GoRouter(
                   ),
                 );
               },
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              name: Routes.recipeList,
+              path: Routes.recipeList,
+              builder: (context, state) {
+                return RecipeListScreen(
+                  viewModel: RecipeListViewModel(recipeRepository: context.read(), importExportUseCase: context.read()),
+                );
+              },
               routes: [
-                GoRoute(
-                  name: Routes.recipeList,
-                  path: Routes.recipeList,
-                  builder: (context, state) {
-                    return RecipeListScreen(
-                      viewModel: RecipeListViewModel(
-                        recipeRepository: context.read(),
-                        importExportUseCase: context.read(),
-                      ),
-                    );
-                  },
-                ),
                 GoRoute(
                   name: Routes.recipeDetail,
                   path: '${Routes.recipeDetail}/:recipeId',
@@ -117,7 +117,8 @@ class ScaffoldBottomNavigationBar extends StatelessWidget {
       bottomNavigationBar: BottomNavigationBar(
         items: const <BottomNavigationBarItem>[
           BottomNavigationBarItem(icon: Icon(Icons.shopping_basket), label: 'Courses'),
-          BottomNavigationBarItem(icon: Icon(CupertinoIcons.book_fill), label: 'Planning'),
+          BottomNavigationBarItem(icon: Icon(CupertinoIcons.list_bullet), label: 'Planning'),
+          BottomNavigationBarItem(icon: Icon(CupertinoIcons.book_fill), label: 'Recettes'),
         ],
         currentIndex: navigationShell.currentIndex,
         onTap: (int tappedIndex) {

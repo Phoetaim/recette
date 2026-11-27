@@ -3,7 +3,6 @@ import 'package:go_router/go_router.dart';
 import 'package:recette/routing/routes.dart';
 import 'package:recette/ui/recipe_planning/view_model/recipe_planning_viewmodel.dart';
 import 'package:recette/ui/ui_utils/configs.dart';
-import 'package:recette/ui/ui_utils/styles.dart';
 
 import 'recipe_planning_body.dart';
 
@@ -52,7 +51,6 @@ class _RecipePlanningScreenState extends State<RecipePlanningScreen> {
           child: Icon(Icons.home),
         ),
         title: const Text('Planning'),
-        actions: _getActionList(),
         shadowColor: Colors.black,
         scrolledUnderElevation: 4,
         backgroundColor: theme.colorScheme.primaryContainer,
@@ -84,45 +82,6 @@ class _RecipePlanningScreenState extends State<RecipePlanningScreen> {
         child: Icon(Icons.add_shopping_cart),
       ),
     );
-  }
-
-  List<Widget> _getActionList() {
-    final theme = Theme.of(context);
-    return [
-      MenuBar(
-        style: MenuStyle(
-          elevation: WidgetStatePropertyAll(0),
-          backgroundColor: WidgetStatePropertyAll(theme.colorScheme.primaryContainer),
-        ),
-        children: [
-          SubmenuButton(
-            menuChildren: _getMenuItemButtons(),
-            menuStyle: MenuStyle(
-              backgroundColor: WidgetStatePropertyAll(theme.colorScheme.secondaryContainer),
-            ),
-            child: Icon(Icons.more_vert, color: theme.colorScheme.onPrimaryContainer),
-          ),
-        ],
-      ),
-    ];
-  }
-
-  List<MenuEntry> _getMenuItemButtons() {
-    return [
-      MenuEntry(
-        child: MenuItemButton(
-          style: getMenuButtonStyle(context),
-          onPressed: () => context.pushNamed(Routes.recipeList),
-          child: Row(
-            children: [
-              Icon(Icons.list),
-              SizedBox(width: 8),
-              Text('Recettes', style: getTextStyle(context)),
-            ],
-          ),
-        ),
-      ),
-    ];
   }
 
   void _onResultAddRecipe() {
@@ -158,16 +117,5 @@ class _RecipePlanningScreenState extends State<RecipePlanningScreen> {
         ),
       );
     }
-  }
-}
-
-class MenuEntry extends StatelessWidget {
-  const MenuEntry({super.key, required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return child;
   }
 }

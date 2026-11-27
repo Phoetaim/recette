@@ -282,7 +282,7 @@ void main() {
       expect(find.byIcon(Icons.save), findsOneWidget);
     });
 
-    testWidgets('home button navigates to recipe planning', (tester) async {
+    testWidgets('back arrow button', (tester) async {
       final viewModel = createViewModel();
       const recipe = Recipe(id: 1, name: 'Test Recipe');
 
@@ -295,8 +295,8 @@ void main() {
 
       await tester.pumpAndSettle();
 
-      final homeButton = find.byIcon(Icons.home);
-      expect(homeButton, findsOneWidget);
+      final backButton = find.byIcon(Icons.arrow_back);
+      expect(backButton, findsOneWidget);
     });
   });
 

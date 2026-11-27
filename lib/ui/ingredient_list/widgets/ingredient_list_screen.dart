@@ -60,7 +60,12 @@ class _IngredientListScreenState extends State<IngredientListScreen> {
           if (widget.viewModel.loadIngredientList.error) {
             return TextButton(onPressed: () => context.goNamed(Routes.recipeList), child: Text('Return to recipe list?'));
           }
-          return IngredientListBody(viewModel: widget.viewModel);
+          return ListenableBuilder(
+            listenable: widget.viewModel,
+            builder: (context, value) {
+              return IngredientListBody(viewModel: widget.viewModel);
+            }
+          );
         },
       ),
       floatingActionButton: FloatingActionButton(

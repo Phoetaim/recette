@@ -92,9 +92,9 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
 
                   leading: TextButton(
                     onPressed: () {
-                      context.pushNamed(Routes.recipePlanning);
+                      context.pop();
                     },
-                    child: Icon(Icons.home),
+                    child: Icon(Icons.arrow_back),
                   ),
                   title: ValueListenableBuilder(
                     valueListenable: widget.viewModel.recipe,

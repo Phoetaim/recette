@@ -13,18 +13,9 @@ class IngredientListBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    viewModel.setFilteredIngredients('');
     return Column(
       children: [
-        Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: SearchBar(
-            leading: Icon(Icons.search),
-            hintText: 'carottes, navet,...',
-            padding: const WidgetStatePropertyAll<EdgeInsets>(EdgeInsets.symmetric(horizontal: 16.0)),
-            onChanged: (value) => viewModel.setFilteredIngredients(value),
-          ),
-        ),
+        IngredientSearch(viewModel: viewModel),
         SizedBox(height: 10),
         ListenableBuilder(
           listenable: viewModel,
@@ -44,6 +35,42 @@ class IngredientListBody extends StatelessWidget {
           },
         ),
       ],
+    );
+  }
+}
+
+class IngredientSearch extends StatefulWidget {
+  const IngredientSearch({super.key, required this.viewModel});
+
+  final IngredientListViewModel viewModel;
+
+  @override
+  State<IngredientSearch> createState() => _IngredientSearchState();
+}
+
+class _IngredientSearchState extends State<IngredientSearch> {
+  SearchController controller = SearchController();
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: SearchBar(
+        controller: controller,
+        leading: Icon(Icons.search),
+        trailing: [
+          if(controller.text.isNotEmpty)
+            IconButton(
+              onPressed: () {
+                controller.text = '';
+                widget.viewModel.setFilteredIngredients(controller.text);
+              },
+              icon: Icon(Icons.clear),
+            ),
+        ],
+        hintText: 'carottes, navet,...',
+        padding: const WidgetStatePropertyAll<EdgeInsets>(EdgeInsets.symmetric(horizontal: 16.0)),
+        onChanged: (_) => widget.viewModel.setFilteredIngredients(controller.text),
+      ),
     );
   }
 }

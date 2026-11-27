@@ -37,4 +37,4 @@ abstract class RawRecipe with _$RawRecipe {
 }
 
 int compareRecipeName(RawRecipe recipe1, RawRecipe recipe2) =>
-    recipe1.name.compareTo(recipe2.name);
+    recipe1.name.toLowerCase().compareTo(recipe2.name.toLowerCase());
