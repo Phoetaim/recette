@@ -67,7 +67,6 @@ void main() {
     return RecipeDetailViewModel(
       recipeRepository: mockRecipeRepository,
       importExportUseCase: mockImportExportUseCase,
-      ingredientWithQuantityUseCase: mockIngredientWithQuantityUseCase,
       recipeUtilsUseCase: mockRecipeUtilsUseCase,
     );
   }

@@ -18,7 +18,7 @@ void main() {
 
       await tester.pumpWidget(
         const MaterialApp(
-          home: Scaffold(body: RecipeCard(recipe: recipe)),
+          home: Scaffold(body: RecipeDetailCard(recipe: recipe)),
         ),
       );
 
@@ -33,7 +33,7 @@ void main() {
 
       await tester.pumpWidget(
         const MaterialApp(
-          home: Scaffold(body: RecipeCard(recipe: recipe)),
+          home: Scaffold(body: RecipeDetailCard(recipe: recipe)),
         ),
       );
 
@@ -49,7 +49,7 @@ void main() {
 
       await tester.pumpWidget(
         const MaterialApp(
-          home: Scaffold(body: RecipeCard(recipe: recipe)),
+          home: Scaffold(body: RecipeDetailCard(recipe: recipe)),
         ),
       );
 

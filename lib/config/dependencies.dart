@@ -73,6 +73,7 @@ List<SingleChildWidget> get providersLocal {
     Provider(
       create: (context) => RecipeUtilsUseCase(
         ingredientWithQuantityUseCase: context.read(),
+        recipeRepository: context.read(),
         shoppingListRepository: context.read(),
       ),
     ),

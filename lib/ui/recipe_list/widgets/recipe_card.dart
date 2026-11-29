@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:recette/data/services/models/raw_recipe.dart';
+import 'package:recette/domain/models/recipe/recipe.dart';
 
-class RecipeCard extends StatelessWidget {
-  const RecipeCard({super.key, required this.recipe});
+class RecipeDetailCard extends StatelessWidget {
+  const RecipeDetailCard({super.key, required this.recipe});
 
   final RawRecipe recipe;
 
@@ -10,19 +11,21 @@ class RecipeCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        SizedBox(width: 5),
-        Expanded(child: Text(recipe.name)),
+        Expanded(flex: 10, child: Text(recipe.name),),
         IconRow(icon: Icons.group, label: recipe.nbOfPeople.toString()),
-        SizedBox(width: 20),
         Row(
-          children: [
-            Column(
-              children: [
-                IconRow(icon: Icons.timer_outlined, label: recipe.preparationTime),
-                IconRow(icon: Icons.thermostat, label: recipe.cookingTime),
-              ],
-            ),
-          ],
+            children: [
+              Column(
+                children: [
+                  IconRow(icon: Icons.timer_outlined, label: recipe.preparationTime),
+                  IconRow(icon: Icons.thermostat, label: recipe.cookingTime),
+                ],
+              ),
+            ],
+          ),
+        Padding(
+          padding: const EdgeInsets.only(left: 8.0),
+          child: getVegetarianCircle(recipe.isVegetarian, context),
         ),
       ],
     );
@@ -37,6 +40,6 @@ class IconRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(children: [Icon(icon), SizedBox(width: 3), Text(label)]);
+    return Row(children: [Icon(icon), SizedBox(width: 3), SizedBox(width: 40, child: Text(label, overflow: TextOverflow.ellipsis,))]);
   }
 }

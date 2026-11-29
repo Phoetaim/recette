@@ -45,7 +45,6 @@ const ingredientWithQuantity1 = IngredientWithQuantity(
 void main() {
   late MockRecipeRepository mockRecipeRepository;
   late MockRecipeUtilsUseCase mockRecipeUtilsUseCase;
-  late MockIngredientWithQuantityUseCase mockIngredientWithQuantityUseCase;
   late MockImportExportUseCase mockImportExportUseCase;
 
   setUpAll(() {
@@ -56,7 +55,6 @@ void main() {
   setUp(() {
     mockRecipeRepository = MockRecipeRepository();
     mockRecipeUtilsUseCase = MockRecipeUtilsUseCase();
-    mockIngredientWithQuantityUseCase = MockIngredientWithQuantityUseCase();
     mockImportExportUseCase = MockImportExportUseCase();
   });
 
@@ -64,7 +62,6 @@ void main() {
     return RecipeDetailViewModel(
       recipeRepository: mockRecipeRepository,
       recipeUtilsUseCase: mockRecipeUtilsUseCase,
-      ingredientWithQuantityUseCase: mockIngredientWithQuantityUseCase,
       importExportUseCase: mockImportExportUseCase,
     );
   }

@@ -23,7 +23,10 @@ final Map<int, List<String>> databaseFiles = <int, List<String>>{
   ],
   4: [
     'recipe_source.sql',
-  ]
+  ],
+  5: [
+    'recipe_types.sql',
+  ],
 };
 
 abstract final class TableNames {
@@ -33,6 +36,7 @@ abstract final class TableNames {
   static const ingredientWithQuantity = 'ingredientWithQuantity';
   static const shoppingIngredient = 'shoppingIngredient';
   static const recipes = 'recipes';
+  static const recipeTypes = 'recipeTypes';
   static const recipesIngredientsWithQuantity =
       'recipesIngredientsWithQuantity';
   static const recipePlanning =

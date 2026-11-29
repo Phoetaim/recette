@@ -93,7 +93,7 @@ void main() {
 
     expect(find.text('Soupe'), findsOneWidget);
     expect(find.text('Salade'), findsOneWidget);
-    expect(find.byType(RecipeCard), findsNWidgets(2));
+    expect(find.byType(RecipeDetailCard), findsNWidgets(2));
   });
 
   testWidgets('renders nothing when the recipe list is empty', (tester) async {
@@ -102,7 +102,7 @@ void main() {
     await tester.pumpWidget(buildTestApp(viewModel));
     await tester.pump();
 
-    expect(find.byType(RecipeCard), findsNothing);
+    expect(find.byType(RecipeDetailCard), findsNothing);
   });
 
   testWidgets('tapping a recipe navigates to its detail screen with the right id', (
@@ -186,7 +186,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Soupe'), findsNothing);
-    expect(find.byType(RecipeCard), findsNothing);
+    expect(find.byType(RecipeDetailCard), findsNothing);
   });
 
   testWidgets('keeps the recipe displayed if deletion fails', (tester) async {

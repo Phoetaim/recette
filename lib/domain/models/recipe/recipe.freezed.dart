@@ -17,7 +17,8 @@ mixin _$Recipe {
 
 /// e.g. 0
  int? get id;/// e.g. 'Tarte à la tomate'
- String get name;/// e.g. '1h'
+ String get name;// e.g. 0,...
+ RecipeTypes get type; bool get isVegetarian;/// e.g. '1h'
  String get preparationTime;/// e.g. '45''
  String get cookingTime;/// e.g. 4
  int get nbOfPeople;@JsonKey(toJson: ingredientWithQuantitiesToJson, fromJson: ingredientWithQuantitiesFromJson) List<IngredientWithQuantity> get ingredients;/// e.g. 'Prépare la tarte\nCuis la'
@@ -34,16 +35,16 @@ $RecipeCopyWith<Recipe> get copyWith => _$RecipeCopyWithImpl<Recipe>(this as Rec
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Recipe&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.preparationTime, preparationTime) || other.preparationTime == preparationTime)&&(identical(other.cookingTime, cookingTime) || other.cookingTime == cookingTime)&&(identical(other.nbOfPeople, nbOfPeople) || other.nbOfPeople == nbOfPeople)&&const DeepCollectionEquality().equals(other.ingredients, ingredients)&&(identical(other.steps, steps) || other.steps == steps)&&(identical(other.source, source) || other.source == source));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Recipe&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.type, type) || other.type == type)&&(identical(other.isVegetarian, isVegetarian) || other.isVegetarian == isVegetarian)&&(identical(other.preparationTime, preparationTime) || other.preparationTime == preparationTime)&&(identical(other.cookingTime, cookingTime) || other.cookingTime == cookingTime)&&(identical(other.nbOfPeople, nbOfPeople) || other.nbOfPeople == nbOfPeople)&&const DeepCollectionEquality().equals(other.ingredients, ingredients)&&(identical(other.steps, steps) || other.steps == steps)&&(identical(other.source, source) || other.source == source));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,preparationTime,cookingTime,nbOfPeople,const DeepCollectionEquality().hash(ingredients),steps,source);
+int get hashCode => Object.hash(runtimeType,id,name,type,isVegetarian,preparationTime,cookingTime,nbOfPeople,const DeepCollectionEquality().hash(ingredients),steps,source);
 
 @override
 String toString() {
-  return 'Recipe(id: $id, name: $name, preparationTime: $preparationTime, cookingTime: $cookingTime, nbOfPeople: $nbOfPeople, ingredients: $ingredients, steps: $steps, source: $source)';
+  return 'Recipe(id: $id, name: $name, type: $type, isVegetarian: $isVegetarian, preparationTime: $preparationTime, cookingTime: $cookingTime, nbOfPeople: $nbOfPeople, ingredients: $ingredients, steps: $steps, source: $source)';
 }
 
 
@@ -54,11 +55,11 @@ abstract mixin class $RecipeCopyWith<$Res>  {
   factory $RecipeCopyWith(Recipe value, $Res Function(Recipe) _then) = _$RecipeCopyWithImpl;
 @useResult
 $Res call({
- int? id, String name, String preparationTime, String cookingTime, int nbOfPeople,@JsonKey(toJson: ingredientWithQuantitiesToJson, fromJson: ingredientWithQuantitiesFromJson) List<IngredientWithQuantity> ingredients, String steps, String source
+ int? id, String name, RecipeTypes type, bool isVegetarian, String preparationTime, String cookingTime, int nbOfPeople,@JsonKey(toJson: ingredientWithQuantitiesToJson, fromJson: ingredientWithQuantitiesFromJson) List<IngredientWithQuantity> ingredients, String steps, String source
 });
 
 
-
+$RecipeTypesCopyWith<$Res> get type;
 
 }
 /// @nodoc
@@ -71,11 +72,13 @@ class _$RecipeCopyWithImpl<$Res>
 
 /// Create a copy of Recipe
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? name = null,Object? preparationTime = null,Object? cookingTime = null,Object? nbOfPeople = null,Object? ingredients = null,Object? steps = null,Object? source = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? name = null,Object? type = null,Object? isVegetarian = null,Object? preparationTime = null,Object? cookingTime = null,Object? nbOfPeople = null,Object? ingredients = null,Object? steps = null,Object? source = null,}) {
   return _then(_self.copyWith(
 id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int?,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,preparationTime: null == preparationTime ? _self.preparationTime : preparationTime // ignore: cast_nullable_to_non_nullable
+as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
+as RecipeTypes,isVegetarian: null == isVegetarian ? _self.isVegetarian : isVegetarian // ignore: cast_nullable_to_non_nullable
+as bool,preparationTime: null == preparationTime ? _self.preparationTime : preparationTime // ignore: cast_nullable_to_non_nullable
 as String,cookingTime: null == cookingTime ? _self.cookingTime : cookingTime // ignore: cast_nullable_to_non_nullable
 as String,nbOfPeople: null == nbOfPeople ? _self.nbOfPeople : nbOfPeople // ignore: cast_nullable_to_non_nullable
 as int,ingredients: null == ingredients ? _self.ingredients : ingredients // ignore: cast_nullable_to_non_nullable
@@ -84,7 +87,16 @@ as String,source: null == source ? _self.source : source // ignore: cast_nullabl
 as String,
   ));
 }
-
+/// Create a copy of Recipe
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$RecipeTypesCopyWith<$Res> get type {
+  
+  return $RecipeTypesCopyWith<$Res>(_self.type, (value) {
+    return _then(_self.copyWith(type: value));
+  });
+}
 }
 
 
@@ -166,10 +178,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int? id,  String name,  String preparationTime,  String cookingTime,  int nbOfPeople, @JsonKey(toJson: ingredientWithQuantitiesToJson, fromJson: ingredientWithQuantitiesFromJson)  List<IngredientWithQuantity> ingredients,  String steps,  String source)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int? id,  String name,  RecipeTypes type,  bool isVegetarian,  String preparationTime,  String cookingTime,  int nbOfPeople, @JsonKey(toJson: ingredientWithQuantitiesToJson, fromJson: ingredientWithQuantitiesFromJson)  List<IngredientWithQuantity> ingredients,  String steps,  String source)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Recipe() when $default != null:
-return $default(_that.id,_that.name,_that.preparationTime,_that.cookingTime,_that.nbOfPeople,_that.ingredients,_that.steps,_that.source);case _:
+return $default(_that.id,_that.name,_that.type,_that.isVegetarian,_that.preparationTime,_that.cookingTime,_that.nbOfPeople,_that.ingredients,_that.steps,_that.source);case _:
   return orElse();
 
 }
@@ -187,10 +199,10 @@ return $default(_that.id,_that.name,_that.preparationTime,_that.cookingTime,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int? id,  String name,  String preparationTime,  String cookingTime,  int nbOfPeople, @JsonKey(toJson: ingredientWithQuantitiesToJson, fromJson: ingredientWithQuantitiesFromJson)  List<IngredientWithQuantity> ingredients,  String steps,  String source)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int? id,  String name,  RecipeTypes type,  bool isVegetarian,  String preparationTime,  String cookingTime,  int nbOfPeople, @JsonKey(toJson: ingredientWithQuantitiesToJson, fromJson: ingredientWithQuantitiesFromJson)  List<IngredientWithQuantity> ingredients,  String steps,  String source)  $default,) {final _that = this;
 switch (_that) {
 case _Recipe():
-return $default(_that.id,_that.name,_that.preparationTime,_that.cookingTime,_that.nbOfPeople,_that.ingredients,_that.steps,_that.source);case _:
+return $default(_that.id,_that.name,_that.type,_that.isVegetarian,_that.preparationTime,_that.cookingTime,_that.nbOfPeople,_that.ingredients,_that.steps,_that.source);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -207,10 +219,10 @@ return $default(_that.id,_that.name,_that.preparationTime,_that.cookingTime,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int? id,  String name,  String preparationTime,  String cookingTime,  int nbOfPeople, @JsonKey(toJson: ingredientWithQuantitiesToJson, fromJson: ingredientWithQuantitiesFromJson)  List<IngredientWithQuantity> ingredients,  String steps,  String source)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int? id,  String name,  RecipeTypes type,  bool isVegetarian,  String preparationTime,  String cookingTime,  int nbOfPeople, @JsonKey(toJson: ingredientWithQuantitiesToJson, fromJson: ingredientWithQuantitiesFromJson)  List<IngredientWithQuantity> ingredients,  String steps,  String source)?  $default,) {final _that = this;
 switch (_that) {
 case _Recipe() when $default != null:
-return $default(_that.id,_that.name,_that.preparationTime,_that.cookingTime,_that.nbOfPeople,_that.ingredients,_that.steps,_that.source);case _:
+return $default(_that.id,_that.name,_that.type,_that.isVegetarian,_that.preparationTime,_that.cookingTime,_that.nbOfPeople,_that.ingredients,_that.steps,_that.source);case _:
   return null;
 
 }
@@ -222,13 +234,16 @@ return $default(_that.id,_that.name,_that.preparationTime,_that.cookingTime,_tha
 @JsonSerializable()
 
 class _Recipe implements Recipe {
-  const _Recipe({this.id, this.name = 'Sans nom', this.preparationTime = '-', this.cookingTime = '-', this.nbOfPeople = 4, @JsonKey(toJson: ingredientWithQuantitiesToJson, fromJson: ingredientWithQuantitiesFromJson) final  List<IngredientWithQuantity> ingredients = const [], this.steps = '', this.source = ''}): _ingredients = ingredients;
+  const _Recipe({this.id, this.name = 'Sans nom', this.type = const RecipeTypes(id: 2, name: 'main', color: 0), this.isVegetarian = false, this.preparationTime = '', this.cookingTime = '', this.nbOfPeople = 4, @JsonKey(toJson: ingredientWithQuantitiesToJson, fromJson: ingredientWithQuantitiesFromJson) final  List<IngredientWithQuantity> ingredients = const [], this.steps = '', this.source = ''}): _ingredients = ingredients;
   factory _Recipe.fromJson(Map<String, dynamic> json) => _$RecipeFromJson(json);
 
 /// e.g. 0
 @override final  int? id;
 /// e.g. 'Tarte à la tomate'
 @override@JsonKey() final  String name;
+// e.g. 0,...
+@override@JsonKey() final  RecipeTypes type;
+@override@JsonKey() final  bool isVegetarian;
 /// e.g. '1h'
 @override@JsonKey() final  String preparationTime;
 /// e.g. '45''
@@ -259,16 +274,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Recipe&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.preparationTime, preparationTime) || other.preparationTime == preparationTime)&&(identical(other.cookingTime, cookingTime) || other.cookingTime == cookingTime)&&(identical(other.nbOfPeople, nbOfPeople) || other.nbOfPeople == nbOfPeople)&&const DeepCollectionEquality().equals(other._ingredients, _ingredients)&&(identical(other.steps, steps) || other.steps == steps)&&(identical(other.source, source) || other.source == source));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Recipe&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.type, type) || other.type == type)&&(identical(other.isVegetarian, isVegetarian) || other.isVegetarian == isVegetarian)&&(identical(other.preparationTime, preparationTime) || other.preparationTime == preparationTime)&&(identical(other.cookingTime, cookingTime) || other.cookingTime == cookingTime)&&(identical(other.nbOfPeople, nbOfPeople) || other.nbOfPeople == nbOfPeople)&&const DeepCollectionEquality().equals(other._ingredients, _ingredients)&&(identical(other.steps, steps) || other.steps == steps)&&(identical(other.source, source) || other.source == source));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,preparationTime,cookingTime,nbOfPeople,const DeepCollectionEquality().hash(_ingredients),steps,source);
+int get hashCode => Object.hash(runtimeType,id,name,type,isVegetarian,preparationTime,cookingTime,nbOfPeople,const DeepCollectionEquality().hash(_ingredients),steps,source);
 
 @override
 String toString() {
-  return 'Recipe(id: $id, name: $name, preparationTime: $preparationTime, cookingTime: $cookingTime, nbOfPeople: $nbOfPeople, ingredients: $ingredients, steps: $steps, source: $source)';
+  return 'Recipe(id: $id, name: $name, type: $type, isVegetarian: $isVegetarian, preparationTime: $preparationTime, cookingTime: $cookingTime, nbOfPeople: $nbOfPeople, ingredients: $ingredients, steps: $steps, source: $source)';
 }
 
 
@@ -279,11 +294,11 @@ abstract mixin class _$RecipeCopyWith<$Res> implements $RecipeCopyWith<$Res> {
   factory _$RecipeCopyWith(_Recipe value, $Res Function(_Recipe) _then) = __$RecipeCopyWithImpl;
 @override @useResult
 $Res call({
- int? id, String name, String preparationTime, String cookingTime, int nbOfPeople,@JsonKey(toJson: ingredientWithQuantitiesToJson, fromJson: ingredientWithQuantitiesFromJson) List<IngredientWithQuantity> ingredients, String steps, String source
+ int? id, String name, RecipeTypes type, bool isVegetarian, String preparationTime, String cookingTime, int nbOfPeople,@JsonKey(toJson: ingredientWithQuantitiesToJson, fromJson: ingredientWithQuantitiesFromJson) List<IngredientWithQuantity> ingredients, String steps, String source
 });
 
 
-
+@override $RecipeTypesCopyWith<$Res> get type;
 
 }
 /// @nodoc
@@ -296,11 +311,13 @@ class __$RecipeCopyWithImpl<$Res>
 
 /// Create a copy of Recipe
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = freezed,Object? name = null,Object? preparationTime = null,Object? cookingTime = null,Object? nbOfPeople = null,Object? ingredients = null,Object? steps = null,Object? source = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = freezed,Object? name = null,Object? type = null,Object? isVegetarian = null,Object? preparationTime = null,Object? cookingTime = null,Object? nbOfPeople = null,Object? ingredients = null,Object? steps = null,Object? source = null,}) {
   return _then(_Recipe(
 id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int?,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,preparationTime: null == preparationTime ? _self.preparationTime : preparationTime // ignore: cast_nullable_to_non_nullable
+as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
+as RecipeTypes,isVegetarian: null == isVegetarian ? _self.isVegetarian : isVegetarian // ignore: cast_nullable_to_non_nullable
+as bool,preparationTime: null == preparationTime ? _self.preparationTime : preparationTime // ignore: cast_nullable_to_non_nullable
 as String,cookingTime: null == cookingTime ? _self.cookingTime : cookingTime // ignore: cast_nullable_to_non_nullable
 as String,nbOfPeople: null == nbOfPeople ? _self.nbOfPeople : nbOfPeople // ignore: cast_nullable_to_non_nullable
 as int,ingredients: null == ingredients ? _self._ingredients : ingredients // ignore: cast_nullable_to_non_nullable
@@ -310,7 +327,16 @@ as String,
   ));
 }
 
-
+/// Create a copy of Recipe
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$RecipeTypesCopyWith<$Res> get type {
+  
+  return $RecipeTypesCopyWith<$Res>(_self.type, (value) {
+    return _then(_self.copyWith(type: value));
+  });
+}
 }
 
 // dart format on

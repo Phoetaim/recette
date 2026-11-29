@@ -41,6 +41,7 @@ class _RecipeDetailIngredientTabState extends State<RecipeDetailIngredientTab> {
                   updatedIngredients.add(ingredient.copyWith(id: tmpIngredientId--));
                   state.didChange(updatedIngredients);
                   widget.recipeControllers.computeIfRecipeIsUpdated();
+                  widget.recipeControllers.checkIfRecipeIsVegetarian();
                 },
               ),
             IngredientWidget(viewModel: widget.viewModel, recipeControllers: widget.recipeControllers, state: state),

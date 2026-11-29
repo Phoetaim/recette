@@ -13,6 +13,8 @@ enum ControllerNames {
   sourceController,
 }
 
+List nonVegetarian = [2, 3, 4];
+
 class RecipeControllers extends ChangeNotifier {
   RecipeControllers();
 
@@ -21,6 +23,7 @@ class RecipeControllers extends ChangeNotifier {
       GlobalKey<FormFieldState<List<IngredientWithQuantity>>>();
 
   late final ValueNotifier<bool> isRecipeUpdated;
+  late final ValueNotifier<bool> isRecipeVegetarian;
   late Recipe _originalRecipe;
   late List<IngredientWithQuantity> _originalIngredients;
   ValueNotifier<bool> isEditing = ValueNotifier<bool>(false);
@@ -31,7 +34,9 @@ class RecipeControllers extends ChangeNotifier {
       _controllers[controller] = TextEditingController();
       _controllers[controller]!.addListener(computeIfRecipeIsUpdated);
     }
+
     isRecipeUpdated = ValueNotifier(false);
+    isRecipeVegetarian = ValueNotifier(false);
   }
 
   TextEditingController get recipeNameController => _controllers[ControllerNames.nameController]!;
@@ -57,6 +62,7 @@ class RecipeControllers extends ChangeNotifier {
     sourceController.text = recipe.source;
     _originalIngredients = List.from(recipe.ingredients)..sort(compareIngredientWithQuantityName);
     isEditing.value = recipe.id == null;
+    isRecipeVegetarian.value = recipe.isVegetarian;
     _controllersInitialized = true;
   }
 
@@ -111,12 +117,19 @@ class RecipeControllers extends ChangeNotifier {
         !recipe.ingredients.equals(_originalIngredients);
   }
 
+  void checkIfRecipeIsVegetarian(){
+    if (!_controllersInitialized) return;
+    final ingredients = getRecipe().ingredients;
+    isRecipeVegetarian.value = ingredients.where((ingredient) => nonVegetarian.contains(ingredient.ingredient.type.id)).isEmpty;
+  }
+  
   @override
   void dispose() {
     for (var controller in ControllerNames.values) {
       _controllers[controller]!.dispose();
     }
     isRecipeUpdated.dispose();
+    isRecipeVegetarian.dispose();
     super.dispose();
   }
 }

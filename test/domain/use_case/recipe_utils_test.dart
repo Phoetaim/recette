@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:recette/data/repositories/recipe/recipe_repository.dart';
 import 'package:recette/data/repositories/shopping_list/shopping_list_repository.dart';
 import 'package:recette/data/services/models/raw_recipe.dart';
 import 'package:recette/domain/models/ingredient/ingredient.dart';
@@ -14,6 +15,8 @@ import 'package:recette/utils/result.dart';
 class MockIngredientWithQuantityUseCase extends Mock implements IngredientWithQuantityUseCase {}
 
 class MockShoppingListRepository extends Mock implements ShoppingListRepository {}
+
+class MockRecipeRepository extends Mock implements RecipeRepository {}
 
 // Common test data
 const ingredientType = IngredientTypes(id: 3, name: 'Légume', color: 123);
@@ -37,6 +40,7 @@ const ingredientWithQuantity2 = IngredientWithQuantity(
 
 void main() {
   late MockIngredientWithQuantityUseCase mockIngredientWithQuantityUseCase;
+  late MockRecipeRepository mockRecipeRepository;
   late MockShoppingListRepository mockShoppingListRepository;
   late RecipeUtilsUseCase recipeUtilsUseCase;
 
@@ -47,9 +51,11 @@ void main() {
 
   setUp(() {
     mockIngredientWithQuantityUseCase = MockIngredientWithQuantityUseCase();
+    mockRecipeRepository = MockRecipeRepository();
     mockShoppingListRepository = MockShoppingListRepository();
     recipeUtilsUseCase = RecipeUtilsUseCase(
       ingredientWithQuantityUseCase: mockIngredientWithQuantityUseCase,
+      recipeRepository: mockRecipeRepository,
       shoppingListRepository: mockShoppingListRepository,
     );
   });

@@ -1,6 +1,8 @@
+import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:recette/data/services/models/raw_recipe.dart';
 import 'package:recette/domain/models/ingredient/ingredient_with_quantity.dart';
+import 'package:recette/domain/models/recipe/recipe_types.dart';
 
 part 'recipe.freezed.dart';
 part 'recipe.g.dart';
@@ -13,6 +15,11 @@ abstract class Recipe with _$Recipe {
 
     /// e.g. 'Tarte à la tomate'
     @Default('Sans nom') String name,
+
+    // e.g. 0,...
+    @Default(RecipeTypes(id: 2, name: 'main', color: 0)) RecipeTypes type,
+
+    @Default(false) bool isVegetarian,
 
     /// e.g. '1h'
     @Default('') String preparationTime,
@@ -40,6 +47,8 @@ RawRecipe convertToRawRecipe(Recipe recipe) {
   return RawRecipe(
     id: recipe.id,
     name: recipe.name,
+    type: recipe.type.id!,
+    isVegetarian: recipe.isVegetarian,
     preparationTime: recipe.preparationTime,
     cookingTime: recipe.cookingTime,
     nbOfPeople: recipe.nbOfPeople,
@@ -47,4 +56,19 @@ RawRecipe convertToRawRecipe(Recipe recipe) {
     steps: recipe.steps,
     source: recipe.source,
   );
+
+}
+
+Recipe convertFromRawRecipe(RawRecipe rawRecipe, List<Map<String, dynamic>> ingredients) {
+  var jsonRawRecipe = rawRecipe.toJson();
+  jsonRawRecipe.remove('ingredientWithQuantityIds');
+  jsonRawRecipe.remove('type');
+  jsonRawRecipe['ingredients'] = ingredients;
+  return Recipe.fromJson(jsonRawRecipe);
+}
+
+CircleAvatar getVegetarianCircle(bool isVegetarian, BuildContext context) {
+  final theme = Theme.of(context).colorScheme;
+  var color = isVegetarian ? Colors.lightGreen.shade200: theme.primaryContainer;
+  return CircleAvatar(backgroundColor: color, radius: 16,);
 }

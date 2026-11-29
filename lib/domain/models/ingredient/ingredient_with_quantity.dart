@@ -7,6 +7,8 @@ import 'ingredient.dart';
 part 'ingredient_with_quantity.freezed.dart';
 part 'ingredient_with_quantity.g.dart';
 
+typedef Ingredients = List<IngredientWithQuantity>;
+
 @freezed
 abstract class IngredientWithQuantity with _$IngredientWithQuantity {
   const factory IngredientWithQuantity({

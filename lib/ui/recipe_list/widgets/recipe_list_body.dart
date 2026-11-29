@@ -90,14 +90,8 @@ class RecipeFullCard extends StatelessWidget {
               context.pushNamed(Routes.recipeDetail, pathParameters: {'recipeId': rawRecipe.id.toString()});
             },
             onLongPress: () => viewModel.enterSelection(rawRecipe.id!),
-            child: RecipeCard(key: Key('recipe${rawRecipe.id!}'), recipe: rawRecipe),
+            child: RecipeDetailCard(key: Key('recipe${rawRecipe.id!}'), recipe: rawRecipe),
           ),
-        ),
-        TextButton(
-          onPressed: () {
-            viewModel.deleteRecipe.execute(rawRecipe.id!);
-          },
-          child: Icon(Icons.delete),
         ),
       ],
     );

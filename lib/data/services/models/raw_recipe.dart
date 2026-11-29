@@ -13,6 +13,11 @@ abstract class RawRecipe with _$RawRecipe {
     /// e.g. 'Tarte à la tomate'
     @Default('Sans nom') String name,
 
+    // e.g. 0,...
+    @Default(0) int type,
+
+    @Default(false) bool isVegetarian,
+
     /// e.g. '1h'
     @Default('') String preparationTime,
 
@@ -25,7 +30,7 @@ abstract class RawRecipe with _$RawRecipe {
     /// e.g. [1, 323]
     @Default([]) List<int> ingredientWithQuantityIds,
 
-    /// e.g. ['Prépare la tarte', 'Cuis la']
+    /// e.g. 'Prépare la tarte\nCuis la'
     @Default('') String steps,
 
     /// e.g https://www.marmiton.org/recettes/recette_pates-carbonara_21229.aspx

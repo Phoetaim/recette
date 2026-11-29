@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:recette/domain/models/recipe/recipe.dart';
 import 'package:recette/routing/routes.dart';
 import 'package:recette/ui/recipe_detail/view_model/recipe_controllers.dart';
 import 'package:recette/ui/recipe_detail/view_model/recipe_detail_viewmodel.dart';
@@ -140,6 +141,9 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
 
   List<Widget> _getEditingActions() {
     return [
+      ValueListenableBuilder(valueListenable: recipeControllers.isRecipeVegetarian, builder: (context, value, child) {
+        return getVegetarianCircle(recipeControllers.isRecipeVegetarian.value, context);
+      }),
       ValueListenableBuilder(
         valueListenable: recipeControllers.isRecipeUpdated,
         builder: (context, value, child) {
@@ -197,6 +201,9 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
   List<Widget> _getNotEditingAction() {
     final theme = Theme.of(context);
     return [
+      ValueListenableBuilder(valueListenable: recipeControllers.isRecipeVegetarian, builder: (context, value, child) {
+        return getVegetarianCircle(recipeControllers.isRecipeVegetarian.value, context);
+      }),
       if (!recipeControllers.isEditing.value)
         ListenableBuilder(
           listenable: widget.viewModel.saveRecipe,

@@ -77,16 +77,11 @@ flutter:
   uses-material-design: true
   assets:
     - assets/recipes.json
-    - migrations/1/ingredients.sql
-    - migrations/1/ingredient_types.sql
-    - migrations/1/ingredient_units.sql
-    - migrations/1/ingredient_with_quantity.sql
-    - migrations/1/shopping_ingredient.sql
-    - migrations/1/recipe.sql
-    - migrations/1/recipe_ingredient_with_quantity.sql
-    - migrations/2/add_hygiene_type.sql
-    - migrations/3/recipe_planning.sql
-    - migrations/4/recipe_source.sql
+    - migrations/1/
+    - migrations/2/
+    - migrations/3/
+    - migrations/4/
+    - migrations/5/
 
   # To add assets to your application, add an assets section, like this:
   # assets:

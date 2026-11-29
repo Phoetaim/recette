@@ -87,7 +87,6 @@ GoRouter router() => GoRouter(
                     return RecipeDetailScreen(
                       viewModel: RecipeDetailViewModel(
                         recipeRepository: context.read(),
-                        ingredientWithQuantityUseCase: context.read(),
                         recipeUtilsUseCase: context.read(),
                         importExportUseCase: context.read(),
                       ),
